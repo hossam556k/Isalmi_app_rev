@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:islamiii/layout/layout_view.dart';
+import 'package:provider/provider.dart';
+
+import '../../core/settings_provider.dart';
 
 class Splash extends StatefulWidget {
   static const String routeName = "/";
@@ -26,6 +29,8 @@ class _SplashState extends State<Splash> {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset("assets/images/Group 8@3x.png", fit: BoxFit.cover);
+    var provider = Provider.of<SettingsProvider>(context);
+
+    return Image.asset(provider.getSplash(), fit: BoxFit.cover);
   }
 }
